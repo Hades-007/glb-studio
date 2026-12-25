@@ -53,7 +53,7 @@ Si no sabes por dónde empezar, abre un Issue y lo conversamos(no se q es un iss
 
 ## Autoría
 
-GLB Studio nació como idea y proyecto personal de **TU NOMBRE**.
+GLB Studio nació como idea y proyecto personal de mi xd.
 
 Puedes usarlo, copiarlo, modificarlo y compartirlo libremente,
 incluso para tus propios proyectos. Lo único que te pido, con
