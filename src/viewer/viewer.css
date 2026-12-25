@@ -1,0 +1,236 @@
+.vw {
+  --bg-a: #f3f4f6;
+  --bg-b: #b7bcc4;
+  --panel: rgba(255, 255, 255, 0.78);
+  --border: rgba(15, 20, 28, 0.14);
+  --fg: #141820;
+  --muted: rgba(20, 24, 32, 0.62);
+  --ac: #e0b04a;
+  --ac-glow: rgba(224, 176, 74, 0.36);
+  --shadow: 0 12px 32px rgba(10, 14, 22, 0.16);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, var(--bg-a) 0%, var(--bg-b) 92%);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s ease, color 0.3s ease;
+}
+
+.vw.dark {
+  --bg-a: #1d2330;
+  --bg-b: #090b0f;
+  --panel: rgba(15, 19, 27, 0.78);
+  --border: rgba(255, 255, 255, 0.13);
+  --fg: #edf1f6;
+  --muted: rgba(237, 241, 246, 0.62);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+.vw * {
+  box-sizing: border-box;
+}
+
+.vw canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.vw canvas:active {
+  cursor: grabbing;
+}
+
+.vw .glass {
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.vw .vhead {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.vw .badge {
+  pointer-events: auto;
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+
+.vw .badge h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vw .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ac);
+  box-shadow: 0 0 10px var(--ac);
+}
+
+.vw .badge small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.vw .credit {
+  font-size: 10px;
+  text-align: right;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: 40%;
+}
+
+.vw .vbar {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: calc(100% - 20px);
+  max-width: 980px;
+  border-radius: 20px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
+.vw .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.vw button.btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(128, 136, 152, 0.12);
+  color: var(--fg);
+  font: 500 12px/1 inherit;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.vw button.btn:hover {
+  background: rgba(128, 136, 152, 0.24);
+  border-color: var(--ac);
+}
+
+.vw button.btn.on {
+  background: var(--ac);
+  color: #111;
+  border-color: var(--ac);
+  font-weight: 600;
+  box-shadow: 0 0 14px var(--ac-glow);
+}
+
+.vw .sw-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px;
+}
+
+.vw .sw {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(128, 136, 152, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vw .sw:hover {
+  transform: scale(1.15);
+}
+
+.vw .sw.active {
+  box-shadow: 0 0 0 2px var(--bg-a), 0 0 0 4px var(--ac);
+  transform: scale(1.12);
+}
+
+.vw input.col {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.vw .sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.vw .zbtn {
+  width: 32px;
+  padding: 0 !important;
+  font-size: 15px !important;
+}
+
+.vw .vmsg {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  background: var(--panel);
+}
+
+@media (max-width: 640px) {
+  .vw .sep,
+  .vw .badge small,
+  .vw .credit {
+    display: none;
+  }
+
+  .vw button.btn {
+    height: 29px;
+    font-size: 11px;
+    padding: 0 9px;
+  }
+}

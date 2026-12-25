@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Convertidor GLB → HTML 3D interactivo</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="side">
+        <h1>Convertidor GLB → HTML 3D</h1>
+        <p class="hint">Carga un .glb, marca qué piezas se abren (puertas, capós…) y descarga un único .html con el modelo incrustado.</p>
+
+        <h2>1 · Modelo</h2>
+        <div id="drop">Arrastra aquí un archivo <b>.glb</b><br>o haz clic para elegirlo</div>
+        <input id="file" type="file" accept=".glb,model/gltf-binary" hidden />
+        <p class="hint" id="info">Sin modelo cargado.</p>
+
+        <div id="cfgarea" hidden>
+          <h2>2 · Presentación</h2>
+          <label class="f">Título<input type="text" id="title"></label>
+          <label class="f">Crédito / licencia (opcional, se muestra en el visor)<input type="text" id="credit" placeholder="Modelo: Autor · CC BY 4.0"></label>
+          <div class="g2">
+            <label class="f">Fondo inicial<select id="theme"><option value="light">Estudio (claro)</option><option value="dark">Oscuro</option></select></label>
+            <label class="f">Giro automático<select id="auto"><option value="0">No</option><option value="1">Sí</option></select></label>
+          </div>
+
+          <h2>3 · Partes interactivas</h2>
+          <div class="row">
+            <button class="b" id="detect">Detectar puertas y capós</button>
+            <button class="b" id="addpart">+ Nueva parte</button>
+          </div>
+          <div id="plist"></div>
+          <div id="ped"></div>
+
+          <h2>4 · Pintura cambiable</h2>
+          <p class="hint">Materiales cuyo color podrá cambiar el visitante.</p>
+          <div id="paint"></div>
+
+          <h2>5 · Exportar</h2>
+          <label class="chk"><input type="checkbox" id="inl"> Incluir three.js dentro del archivo (funciona sin internet)</label>
+          <button class="b pri" id="export">Descargar HTML</button>
+          <p class="hint" id="exinfo"></p>
+
+          <h2>6 · Planos 2D</h2>
+          <p class="hint">Genera una hoja con todas las vistas y una hoja por cada vista, con cotas en medidas reales. Se previsualizan y descargan por pestañas.</p>
+          <div class="hint"><b>Vistas</b></div>
+          <div class="g3">
+            <label class="chk"><input type="checkbox" id="bpv_top" checked> Planta</label>
+            <label class="chk"><input type="checkbox" id="bpv_left" checked> Lateral izq.</label>
+            <label class="chk"><input type="checkbox" id="bpv_right" checked> Lateral der.</label>
+            <label class="chk"><input type="checkbox" id="bpv_front" checked> Frontal</label>
+            <label class="chk"><input type="checkbox" id="bpv_rear" checked> Trasera</label>
+            <label class="chk"><input type="checkbox" id="bpv_bottom"> Inferior</label>
+          </div>
+          <div class="hint"><b>Cotas</b> (por categoría)</div>
+          <div class="g2">
+            <label class="chk"><input type="checkbox" id="bpc_gen" checked> Generales</label>
+            <label class="chk"><input type="checkbox" id="bpc_wheel" checked> Ruedas</label>
+            <label class="chk"><input type="checkbox" id="bpc_lights" checked> Faros</label>
+            <label class="chk"><input type="checkbox" id="bpc_glass" checked> Cristales</label>
+            <label class="chk"><input type="checkbox" id="bpc_mirror" checked> Retrovisores</label>
+          </div>
+          <div class="g2">
+            <label class="f">Frente del modelo<select id="bpfront"><option value="auto">Auto</option><option value="+Z">+Z</option><option value="-Z">−Z</option><option value="+X">+X</option><option value="-X">−X</option></select></label>
+            <label class="f">Unidad de cotas<select id="bpcu"><option value="mm">milímetros</option><option value="cm">centímetros</option><option value="m">metros</option><option value="in">pulgadas</option></select></label>
+          </div>
+          <div class="g2">
+            <label class="f">Escala del dibujo<select id="bpscale"><option value="0">Auto (ajustar a hoja)</option><option value="1">1:1</option><option value="5">1:5</option><option value="10">1:10</option><option value="20">1:20</option><option value="25">1:25</option><option value="50">1:50</option><option value="100">1:100</option></select></label>
+            <label class="f">Estilo<select id="bpstyle"><option value="white">Blanco</option><option value="blue">Blueprint azul</option></select></label>
+          </div>
+          <label class="f">Nivel de detalle de líneas: <b><span id="bpdetv">7</span></b> (más alto = más líneas)<input type="range" id="bpdet" min="1" max="10" value="7"></label>
+          <div class="hint"><b>Medidas reales</b></div>
+          <div class="g2">
+            <label class="f">Origen<select id="bpunit"><option value="auto">Auto (tabla / ruedas)</option><option value="m">Unidad GLB: metros</option><option value="cm">Unidad GLB: cm</option><option value="mm">Unidad GLB: mm</option><option value="in">Unidad GLB: pulgadas</option></select></label>
+            <label class="f">Largo real (mm)<input type="number" id="bpref" step="1" min="0" placeholder="p. ej. 4605"></label>
+          </div>
+          <div class="row"><button class="b" id="bpoff">Auto offline</button><button class="b" id="bpon">Buscar online</button></div>
+          <p class="hint" id="bprefinfo"></p>
+          <label class="chk"><input type="checkbox" id="bppap"> Exportar PDF para papelería</label>
+          <div id="bppapbox" hidden class="card">
+            <div class="g2">
+              <label class="f">Papel<select id="bppsize"><option>A4</option><option selected>A3</option><option>A2</option><option>A1</option></select></label>
+              <label class="f">Orientación<select id="bporient"><option value="v">Vertical</option><option value="l">Horizontal</option></select></label>
+            </div>
+            <label class="f">Escala en papel<select id="bppscale"><option value="0">Auto (ajustar a la hoja)</option><option value="1">1:1 (mosaico en varias hojas)</option><option value="2">1:2</option><option value="5">1:5</option><option value="10">1:10</option><option value="20">1:20</option><option value="50">1:50</option></select></label>
+            <p class="hint">Si el dibujo no cabe, se reparte en varias hojas con solape de 8 mm. El botón "PDF papelería" aparece en la vista previa.</p>
+          </div>
+          <button class="b pri" id="bpgo">Generar planos</button>
+          <p class="hint" id="bpinfo"></p>
+
+          <h2>7 · Papercraft (Pepakura)</h2>
+          <p class="hint">Exporta un OBJ simplificado a escala real. Pepakura Designer lo abre y crea el .pdo con el desplegado.</p>
+          <label class="f">Caras objetivo<input type="number" id="bpobjn" value="1500" min="50" max="20000"></label>
+          <button class="b" id="bpobj">Descargar OBJ simplificado</button>
+          <p class="hint" id="bpobjinfo"></p>
+        </div>
+      </div>
+      <div id="pvwrap">
+        <div id="pv" class="vw"></div>
+        <div class="ph" id="ph">La vista previa aparecerá aquí</div>
+      </div>
+    </div>
+
+    <div id="bpmodal">
+      <div class="row">
+        <div id="bptabs" class="row" style="flex:1"></div>
+        <label class="hint" style="margin:0">Detalle <b id="bpdetmv">7</b> <input type="range" id="bpdetm" min="1" max="10" value="7"></label>
+        <button class="b" id="bpclose">Cerrar</button>
+      </div>
+      <div class="row">
+        <button class="b" id="bpdlsvg">SVG</button>
+        <button class="b" id="bpdlpdf">PDF</button>
+        <button class="b" id="bpdlpng">PNG</button>
+        <button class="b" id="bpdldxf">DXF (CAD, mm reales)</button>
+        <button class="b" id="bpdlpap">PDF papelería</button>
+      </div>
+      <div id="bpsvg"></div>
+    </div>
+
+    <div id="busy"><div id="busytxt">Trabajando…</div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+<footer class="credito">GLB Studio · Hecho por <a href="https://github.com/Hades-007" target="_blank" rel="noopener">Mr-Brya</a> · 2026</footer>
+</html>

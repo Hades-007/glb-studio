@@ -1,0 +1,13 @@
+# dependencias y build
+node_modules
+dist
+
+# secretos y registros
+.env
+*.log
+
+# sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

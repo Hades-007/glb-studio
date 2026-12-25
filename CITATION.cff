@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Si usas este proyecto, por favor cita al autor original."
+title: "GLB Studio"
+authors:
+    - name: "Mr-Brya Hades-007"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: "Apache-2.0"
