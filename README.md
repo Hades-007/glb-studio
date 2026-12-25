@@ -62,10 +62,10 @@ menciones que tu versión está basada en este proyecto.
 
 Algo tan simple como esto alcanza:
 
-> Basado en GLB Studio, creado originalmente por TU NOMBRE.
+> Basado en GLB Studio, creado originalmente por Brya.
 > Modificado por: tu nombre.
 
-Así todos sabemos de dónde vino cada idea y el crédito llega
+Así todos sabemos quien ayudo con cada idea y el crédito llega
 a quien corresponde. ¡Gracias por eso! 🙌
 
 ## Licencia
