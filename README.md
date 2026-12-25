@@ -1,4 +1,7 @@
 # GLB Studio 🚗
+![GLB Studio](docs/pagani.png)
+
+![Visor](docs/visor.png)
 
 ¡Hola! Bienvenido a GLB Studio.
 
